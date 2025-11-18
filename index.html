@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlueXRoute – India’s Finest Clothing Brands</title>
+  <meta name="description" content="BlueXRoute curates premium clothing from India’s finest brands – from luxury ethnic wear to modern streetwear, shipped to your doorstep.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050508;
+      --bg-alt: #0b0b10;
+      --accent: #d4af37; /* gold */
+      --accent-soft: rgba(212, 175, 55, 0.18);
+      --text-main: #f5f5f5;
+      --text-muted: #a7a7bd;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --radius-xl: 24px;
+      --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.78);
+      --max-width: 1140px;
+      --transition-fast: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, #222233 0, #050508 55%);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(5, 5, 10, 0.98), rgba(5, 5, 10, 0.8), transparent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", serif;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      font-size: 0.88rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      height: 1px;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), #ffffff);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 70%;
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.18), transparent);
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-cta:hover {
+      background: linear-gradient(120deg, var(--accent), #fff6d3);
+      color: #050508;
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(212, 175, 55, 0.45);
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 4.2rem 0 4rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 3.1fr) minmax(0, 2.2fr);
+      gap: 3.2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(8, 8, 12, 0.92);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.5rem, 4vw, 3.6rem);
+      line-height: 1.05;
+      margin-bottom: 1.3rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      max-width: 32rem;
+      font-size: 0.98rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3rem;
+      margin-bottom: 2.2rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 0.9rem 1.9rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--accent), #fff4c6);
+      color: #050508;
+      font-weight: 600;
+      box-shadow: 0 18px 45px rgba(212, 175, 55, 0.5);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 26px 70px rgba(212, 175, 55, 0.6);
+      filter: brightness(1.04);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 0.85rem 1.5rem;
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 7, 12, 0.95);
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-ghost-icon {
+      font-size: 1rem;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+      background: rgba(212, 175, 55, 0.07);
+      transform: translateY(-1px);
+    }
+
+    /* Hero card */
+
+    .hero-card {
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.18), rgba(5, 5, 9, 0.98));
+      box-shadow: var(--shadow-soft);
+      padding: 1.8rem 1.6rem 1.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-card-heading {
+      font-family: "Playfair Display", serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-card-line {
+      width: 46px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin: 0.5rem 0 1.1rem;
+    }
+
+    .hero-card-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      max-width: 19rem;
+    }
+
+    .hero-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-card-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .hero-card-stat strong {
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      font-size: 0.72rem;
+    }
+
+    .hero-badge {
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(6, 6, 10, 0.95);
+    }
+
+    .hero-card-orbit {
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      top: -70px;
+      right: -60px;
+    }
+
+    .hero-card-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 20px;
+      border-radius: inherit;
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-card-orbit-glow {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.5), transparent 60%);
+      top: 14%;
+      right: -24%;
+      opacity: 0.8;
+    }
+
+    /* Sections */
+
+    section {
+      padding: 3.5rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      margin-bottom: 2.3rem;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.6rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 22rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.15rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Category shortcuts */
+
+    .category-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+    }
+
+    .category-chip {
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(7, 7, 12, 0.96);
+    }
+
+    /* Collections / “Services” */
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .collection-card {
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 7, 12, 0.97);
+      padding: 1.6rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .collection-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.7);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.12), rgba(7, 7, 12, 0.98));
+    }
+
+    .collection-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .collection-title {
+      font-size: 1.07rem;
+      font-weight: 500;
+    }
+
+    .collection-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .collection-footer {
+      margin-top: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .collection-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    /* Limited Drop */
+
+    .drop {
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--accent-soft);
+      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.2), rgba(6, 6, 10, 0.98));
+      padding: 2.3rem 2rem;
+      box-shadow: var(--shadow-soft);
+      margin-top: 1rem;
+    }
+
+    .drop-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 2fr);
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .drop-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .drop-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 26rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .drop-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+    }
+
+    .drop-tag {
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(7, 7, 12, 0.96);
+    }
+
+    .drop-card {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: radial-gradient(circle at top, rgba(0, 0, 0, 0.6), #050508);
+      padding: 1.5rem 1.3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drop-pill {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .drop-main {
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .drop-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .drop-progress-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .drop-progress-bar {
+      position: relative;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+
+    .drop-progress-bar-inner {
+      position: absolute;
+      inset: 0;
+      width: 65%; /* example */
+      background: linear-gradient(90deg, var(--accent), #fff4c1);
+    }
+
+    .drop-progress-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .drop-orbit {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      right: -60px;
+      bottom: -60px;
+      opacity: 0.7;
+    }
+
+    /* Brands / “Portfolio” */
+
+    .brands {
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      background: linear-gradient(145deg, rgba(6, 6, 10, 0.98), rgba(16, 16, 22, 0.98));
+      padding: 2.2rem 2rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brands-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.8fr;
+      gap: 1.8rem;
+    }
+
+    .brands-main {
+      border-radius: 18px;
+      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.12), rgba(5, 5, 9, 1));
+      padding: 1.4rem 1.4rem 1.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brands-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .brands-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .brands-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 24rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .brands-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .brands-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .brands-meta strong {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .brands-blob {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.36), transparent 60%);
+      bottom: -80px;
+      right: -10px;
+      opacity: 0.9;
+    }
+
+    .brands-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .brands-item {
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(6, 6, 10, 0.98);
+      padding: 0.9rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      font-size: 0.88rem;
+      transition: border-color var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
+    }
+
+    .brands-item:hover {
+      border-color: rgba(212, 175, 55, 0.6);
+      transform: translateY(-2px);
+      background: rgba(14, 14, 20, 0.98);
+    }
+
+    .brands-item-main span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .brands-badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+
+    /* Testimonials */
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .testimonial-card {
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 7, 12, 0.97);
+      padding: 1.5rem 1.4rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-quote {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .testimonial-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .testimonial-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .testimonial-mark {
+      position: absolute;
+      font-family: "Playfair Display", serif;
+      font-size: 3.6rem;
+      right: 16px;
+      top: 12px;
+      color: rgba(212, 175, 55, 0.12);
+    }
+
+    /* Contact / CTA */
+
+    .cta {
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--accent-soft);
+      background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.22), rgba(6, 6, 10, 0.98));
+      padding: 2.3rem 2rem;
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 2.2fr);
+      gap: 2.4rem;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cta-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .cta-text {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 26rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .cta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .cta-tag {
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(7, 7, 12, 0.95);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+      display: inline-block;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(4, 4, 8, 0.98);
+      padding: 0.7rem 0.9rem;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    textarea {
+      border-radius: 18px;
+      min-height: 110px;
+      resize: vertical;
+      padding-top: 0.7rem;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(165, 165, 181, 0.7);
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.36);
+      background: rgba(3, 3, 7, 0.98);
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .btn-submit {
+      margin-top: 0.6rem;
+      justify-self: flex-start;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 1.5rem 0 2rem;
+      margin-top: 2rem;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 960px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .collections-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .brands-grid,
+      .cta,
+      .drop-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 3.3rem;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .collections-grid,
+      .testimonials-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .brands,
+      .cta,
+      .drop {
+        padding: 1.7rem 1.4rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-ghost,
+      .btn-primary {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <nav class="nav">
+          <div class="logo">
+            <div class="logo-mark">BX</div>
+            <span>BLUEXROUTE</span>
+          </div>
+          <div class="nav-links">
+            <a href="#collections">Shop</a>
+            <a href="#brands">Brands</a>
+            <a href="#drop">Limited Drop</a>
+            <a href="#contact">Contact</a>
+            <button class="nav-cta" onclick="document.getElementById('drop').scrollIntoView({behavior:'smooth'})">
+              View Drop 55
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="hero" id="top">
+        <div class="container">
+          <div class="hero-inner">
+            <div class="hero-copy">
+              <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                India · Multi-Brand Clothing House
+              </div>
+              <h1 class="hero-title">
+                India’s finest <span>clothing brands</span>, curated in one place.
+              </h1>
+              <p class="hero-subtitle">
+                BlueXRoute brings together luxury designers, iconic ethnic labels, and modern streetwear brands from India –
+                carefully selected pieces, limited drops, and capsule edits for the ones who love discovering new looks.
+              </p>
+
+              <div class="hero-meta">
+                <span>Luxury Ethnic</span>
+                <span>Designer Streetwear</span>
+                <span>Limited Edition Drops</span>
+              </div>
+
+              <div class="hero-actions">
+                <button class="btn-primary" onclick="document.getElementById('collections').scrollIntoView({behavior:'smooth'})">
+                  Start Shopping
+                </button>
+                <button class="btn-ghost" onclick="document.getElementById('brands').scrollIntoView({behavior:'smooth'})">
+                  <span class="btn-ghost-icon">⟶</span>
+                  Explore Brands
+                </button>
+              </div>
+            </div>
+
+            <aside class="hero-card">
+              <div class="hero-card-orbit"></div>
+              <div class="hero-card-orbit-glow"></div>
+
+              <div class="hero-card-tag">BlueXRoute Experience</div>
+              <h2 class="hero-card-heading">From Delhi runways to your wardrobe.</h2>
+              <div class="hero-card-line"></div>
+              <p class="hero-card-text">
+                We handpick pieces from trusted Indian labels and new-age designers so you can shop everything in one luxury interface.
+              </p>
+
+              <div class="hero-card-meta">
+                <div class="hero-card-stat">
+                  <strong>120+</strong>
+                  <span>Indian brands</span>
+                </div>
+                <div class="hero-card-stat">
+                  <strong>55 pcs</strong>
+                  <span>per design · max</span>
+                </div>
+              </div>
+
+              <div class="hero-badges">
+                <span class="hero-badge">Sarees &amp; Lehengas</span>
+                <span class="hero-badge">Kurtas &amp; Sherwanis</span>
+                <span class="hero-badge">Streetwear &amp; Casuals</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collections (like services) -->
+      <section id="collections">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="pill">
+                <span class="pill-dot"></span>
+                Shop by World
+              </div>
+              <h2 class="section-title">Choose your BlueXRoute universe.</h2>
+              <div class="category-row">
+                <span class="category-chip">Women</span>
+                <span class="category-chip">Men</span>
+                <span class="category-chip">Unisex</span>
+                <span class="category-chip">Occasion Wear</span>
+                <span class="category-chip">Everyday Essentials</span>
+              </div>
+            </div>
+            <p class="section-subtitle">
+              Discover carefully curated edits – from wedding-ready ensembles and festival fits to airport looks and off-duty streetwear.
+            </p>
+          </div>
+
+          <div class="collections-grid">
+            <article class="collection-card">
+              <div class="collection-label">01 • Heritage Luxe</div>
+              <h3 class="collection-title">Sarees, Lehengas &amp; Sherwanis</h3>
+              <p class="collection-text">
+                A luxury line of handpicked heritage silhouettes from India’s loved ethnic brands and boutique designers – made for weddings, sangeets, and big moments.
+              </p>
+              <div class="collection-footer">
+                <span>Banarasi · Kanjeevaram · Zari</span>
+                <a href="#drop" class="collection-link">
+                  View Featured Edit
+                  <span>↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="collection-card">
+              <div class="collection-label">02 • Street &amp; Studio</div>
+              <h3 class="collection-title">Modern Streetwear &amp; Casuals</h3>
+              <p class="collection-text">
+                Hoodies, graphic tees, cargos and denim from India’s new-school creators and cult labels – for everyday fits with a sharp edge.
+              </p>
+              <div class="collection-footer">
+                <span>Drops · Collabs · Capsules</span>
+                <a href="#brands" class="collection-link">
+                  Explore Labels
+                  <span>↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="collection-card">
+              <div class="collection-label">03 • Essentials</div>
+              <h3 class="collection-title">Elevated Daily Wardrobe</h3>
+              <p class="collection-text">
+                Shirts, polos, kurtas, dresses and sets from trusted Indian brands, curated into minimal, long-lasting wardrobes.
+              </p>
+              <div class="collection-footer">
+                <span>Work · Travel · Daily</span>
+                <a href="#contact" class="collection-link">
+                  Get Styling Help
+                  <span>↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Limited Drop 55 -->
+      <section id="drop">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="pill">
+                <span class="pill-dot"></span>
+                Drop 55
+              </div>
+              <h2 class="section-title">Limited to 55 pieces per design.</h2>
+            </div>
+            <p class="section-subtitle">
+              BlueXRoute drops are intentionally small – once a piece sells out, it’s gone. No mass repeats, just rare finds from Indian creators.
+            </p>
+          </div>
+
+          <div class="drop">
+            <div class="drop-grid">
+              <div>
+                <h3 class="drop-title">The “Midnight Baraat” Capsule</h3>
+                <p class="drop-text">
+                  A curated drop of midnight blues, deep maroons and antique golds – lehenga sets, sherwanis and fusion co-ords built for night weddings and festive celebrations.
+                </p>
+                <div class="drop-tags">
+                  <span class="drop-tag">Unisex co-ords</span>
+                  <span class="drop-tag">Hand-embroidered pieces</span>
+                  <span class="drop-tag">Only 55 per design</span>
+                  <span class="drop-tag">Ships from India</span>
+                </div>
+              </div>
+
+              <div class="drop-card">
+                <div class="drop-pill">Live Drop · 2025</div>
+                <div class="drop-main">Signature looks from 7 Indian designers, exclusive to BlueXRoute.</div>
+                <div class="drop-meta">
+                  Each design is capped at 55 pieces globally – once they’re gone, we never reprint the same artwork.
+                </div>
+
+                <div class="drop-progress-label">Current availability</div>
+                <div class="drop-progress-bar">
+                  <div class="drop-progress-bar-inner"></div>
+                </div>
+                <div class="drop-progress-text">
+                  68% of the capsule claimed · Selected sizes already sold out
+                </div>
+
+                <button class="btn-primary btn-submit" style="margin-top:1.1rem;" onclick="alert('In a real app this would open the Drop 55 collection page.')">
+                  Shop Drop 55
+                </button>
+
+                <div class="drop-orbit"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Brands (Portfolio) -->
+      <section id="brands">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="pill">
+                <span class="pill-dot"></span>
+                Brands on BlueXRoute
+              </div>
+              <h2 class="section-title">From iconic houses to new-age labels.</h2>
+            </div>
+            <p class="section-subtitle">
+              We work with a mix of established Indian brands and upcoming designers, with a focus on authenticity, quality, and unique stories.
+            </p>
+          </div>
+
+          <div class="brands">
+            <div class="brands-grid">
+              <div class="brands-main">
+                <div class="brands-tag">Highlight · Designer Edit</div>
+                <h3 class="brands-title">The Designers Lane</h3>
+                <p class="brands-text">
+                  A curated lane inside BlueXRoute that features designer collections – think silk sarees, hand-crafted blouses, fusion gowns and resort wear crafted in India.
+                </p>
+                <div class="brands-meta">
+                  <span><strong>30+</strong> premium labels</span>
+                  <span><strong>New</strong> capsules every month</span>
+                  <span><strong>Verified</strong> brand partners only</span>
+                </div>
+                <div class="brands-blob"></div>
+              </div>
+
+              <div class="brands-list">
+                <article class="brands-item">
+                  <div class="brands-item-main">
+                    <strong>Heritage Ethnic Houses</strong>
+                    <span>Classic saree and sherwani brands from across India.</span>
+                  </div>
+                  <div class="brands-badge">Heritage</div>
+                </article>
+
+                <article class="brands-item">
+                  <div class="brands-item-main">
+                    <strong>Indie Streetwear Creators</strong>
+                    <span>Graphic tees, hoodies and sets from indie Indian labels.</span>
+                  </div>
+                  <div class="brands-badge">Streetwear</div>
+                </article>
+
+                <article class="brands-item">
+                  <div class="brands-item-main">
+                    <strong>Sustainable Fashion Studios</strong>
+                    <span>Slow-made fabrics, organic cotton, and conscious silhouettes.</span>
+                  </div>
+                  <div class="brands-badge">Sustainable</div>
+                </article>
+
+                <article class="brands-item">
+                  <div class="brands-item-main">
+                    <strong>Occasion-first Boutiques</strong>
+                    <span>Outfit curation for weddings, festivals and destination events.</span>
+                  </div>
+                  <div class="brands-badge">Occasion Wear</div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section id="testimonials">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="pill">
+                <span class="pill-dot"></span>
+                Stories
+              </div>
+              <h2 class="section-title">What our shoppers &amp; partners say.</h2>
+            </div>
+            <p class="section-subtitle">
+              BlueXRoute exists for people who want something more special than basic catalog shopping – and for Indian brands ready to reach the world.
+            </p>
+          </div>
+
+          <div class="testimonials-grid">
+            <article class="testimonial-card">
+              <div class="testimonial-mark">“</div>
+              <p class="testimonial-quote">
+                I built my entire wedding wardrobe from BlueXRoute. It felt like having a stylist who knows every good brand in India, in one place.
+              </p>
+              <div>
+                <div class="testimonial-name">Ananya R.</div>
+                <div class="testimonial-meta">Bride · Hyderabad → New York</div>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-mark">“</div>
+              <p class="testimonial-quote">
+                Our streetwear label got discovered by people we’d never reach alone. Their limited-drop model keeps demand high and stock manageable.
+              </p>
+              <div>
+                <div class="testimonial-name">Rohit &amp; Neel</div>
+                <div class="testimonial-meta">Founders · Indie Street Label</div>
+              </div>
+            </article>
+
+            <article class="testimonial-card">
+              <div class="testimonial-mark">“</div>
+              <p class="testimonial-quote">
+                The curation is insane. It doesn’t feel like scrolling a random marketplace – more like a luxury gallery of Indian fashion.
+              </p>
+              <div>
+                <div class="testimonial-name">Sara M.</div>
+                <div class="testimonial-meta">Customer · Chicago</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact / CTA -->
+      <section id="contact">
+        <div class="container">
+          <div class="cta">
+            <div>
+              <div class="pill" style="margin-bottom: 0.6rem;">
+                <span class="pill-dot"></span>
+                For Shoppers &amp; Brand Partners
+              </div>
+              <h2 class="cta-title">Join the BlueXRoute journey.</h2>
+              <p class="cta-text">
+                Whether you want help styling your next event look or you’re an Indian clothing brand looking to list with us, share a few details and we’ll get back to you.
+              </p>
+              <div class="cta-tags">
+                <span class="cta-tag">Personal Styling Requests</span>
+                <span class="cta-tag">Brand Onboarding</span>
+                <span class="cta-tag">Collabs &amp; Drops</span>
+                <span class="cta-tag">International Shipping</span>
+              </div>
+            </div>
+
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('In a real site, this would send your message to BlueXRoute.');">
+              <div class="form-row">
+                <div>
+                  <label for="name">Name</label>
+                  <input id="name" type="text" placeholder="Your full name" required />
+                </div>
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" type="email" placeholder="you@example.com" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label for="type">I am</label>
+                  <input id="type" type="text" placeholder="Shopper / Brand / Stylist" />
+                </div>
+                <div>
+                  <label for="city">City / Country</label>
+                  <input id="city" type="text" placeholder="e.g. San Antonio, USA" />
+                </div>
+              </div>
+
+              <div>
+                <label for="message">How can we help?</label>
+                <textarea id="message" placeholder="Tell us about your clothing needs, brand, or collaboration idea."></textarea>
+                <div class="form-note">
+                  By submitting, you agree to be contacted about BlueXRoute. No spam, just relevant updates and replies.
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary btn-submit">
+                Submit
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            © <span id="year"></span> BlueXRoute. All rights reserved.
+          </div>
+          <div class="footer-links">
+            <a href="#top">Back to top</a>
+            <a href="#">Instagram</a>
+            <a href="#">Brand Signup</a>
+            <a href="#">Privacy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
